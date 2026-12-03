@@ -1,0 +1,6 @@
+@page
+@model MediiProgramareLab2.Pages.Publishers.CreateModel
+@{ ViewData["Title"] = "Adaugă editură"; }
+<h1>Adaugă editură</h1><form method="post" class="panel form-panel"><div asp-validation-summary="ModelOnly"></div>
+<div class="form-group"><label asp-for="Publisher.PublisherName"></label><input asp-for="Publisher.PublisherName" /><span asp-validation-for="Publisher.PublisherName"></span></div>
+<div class="actions"><button type="submit">Salvează</button><a class="button secondary" asp-page="Index">Înapoi</a></div></form>

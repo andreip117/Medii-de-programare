@@ -1,0 +1,14 @@
+@page
+@model MediiProgramareLab2.Pages.IndexModel
+@{
+    ViewData["Title"] = "Acasă";
+}
+<section class="hero">
+    <p class="eyebrow">ASP.NET Core Razor Pages · Entity Framework Core</p>
+    <h1>Catalog de cărți</h1>
+    <p>Aplicație pentru gestionarea cărților, autorilor și editurilor, cu operații CRUD și relații între tabele.</p>
+    <div class="actions">
+        <a class="button" asp-page="/Books/Index">Deschide catalogul</a>
+        <a class="button secondary" asp-page="/Publishers/Index">Gestionează editurile</a>
+    </div>
+</section>

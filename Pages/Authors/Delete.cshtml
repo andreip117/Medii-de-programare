@@ -1,0 +1,9 @@
+@page "{id:int}"
+@model MediiProgramareLab2.Pages.Authors.DeleteModel
+@{ ViewData["Title"] = "Șterge autor"; }
+<h1>Șterge autor</h1><section class="panel form-panel"><div asp-validation-summary="ModelOnly"></div>
+<p>Confirmi ștergerea autorului <strong>@Model.Author.FirstName @Model.Author.LastName</strong>?</p>
+@if (Model.BookCount > 0) { <p class="notice">Autorul are @Model.BookCount carte/cărți asociate și nu poate fi șters.</p> }
+<form method="post"><input type="hidden" asp-for="Author.ID" /><div class="actions">
+@if (Model.BookCount == 0) { <button class="button danger" type="submit">Șterge</button> }
+<a class="button secondary" asp-page="Index">Înapoi</a></div></form></section>

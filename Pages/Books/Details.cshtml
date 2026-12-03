@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model MediiProgramareLab2.Pages.Books.DetailsModel
+@{
+    ViewData["Title"] = "Detalii carte";
+}
+<h1>Detalii carte</h1>
+<section class="panel">
+    <dl class="detail-list">
+        <dt>Titlu</dt><dd>@Model.Book.Title</dd>
+        <dt>Autor</dt><dd>@Model.Book.Author.FirstName @Model.Book.Author.LastName</dd>
+        <dt>Editură</dt><dd>@(Model.Book.Publisher?.PublisherName ?? "—")</dd>
+        <dt>Preț</dt><dd>@Model.Book.Price.ToString("0.00")</dd>
+        <dt>Data publicării</dt><dd>@Model.Book.PublishingDate.ToString("dd.MM.yyyy")</dd>
+    </dl>
+    <div class="actions"><a class="button" asp-page="Edit" asp-route-id="@Model.Book.ID">Editează</a><a class="button secondary" asp-page="Index">Înapoi la cărți</a></div>
+</section>

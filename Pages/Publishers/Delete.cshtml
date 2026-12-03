@@ -1,0 +1,6 @@
+@page "{id:int}"
+@model MediiProgramareLab2.Pages.Publishers.DeleteModel
+@{ ViewData["Title"] = "Șterge editură"; }
+<h1>Șterge editură</h1><section class="panel form-panel"><p>Confirmi ștergerea editurii <strong>@Model.Publisher.PublisherName</strong>?</p>
+@if (Model.BookCount > 0) { <p class="notice">Cărțile asociate vor rămâne, iar editura lor va fi golită.</p> }
+<form method="post"><input type="hidden" asp-for="Publisher.ID" /><div class="actions"><button class="button danger" type="submit">Șterge</button><a class="button secondary" asp-page="Index">Anulează</a></div></form></section>

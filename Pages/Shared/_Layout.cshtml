@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Laborator 2</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-page="/Index">Catalog de cărți</a>
+        <nav aria-label="Navigare principală">
+            <a asp-page="/Books/Index">Cărți</a>
+            <a asp-page="/Authors/Index">Autori</a>
+            <a asp-page="/Publishers/Index">Edituri</a>
+        </nav>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">Medii de programare și dezvoltare · Laboratorul 2</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

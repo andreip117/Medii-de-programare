@@ -1,0 +1,5 @@
+@page "{id:int}"
+@model MediiProgramareLab2.Pages.Authors.DetailsModel
+@{ ViewData["Title"] = "Detalii autor"; }
+<h1>Detalii autor</h1><section class="panel"><dl class="detail-list"><dt>Prenume</dt><dd>@Model.Author.FirstName</dd><dt>Nume</dt><dd>@Model.Author.LastName</dd><dt>Cărți asociate</dt><dd>@Model.Author.Books.Count</dd></dl>
+<div class="actions"><a class="button" asp-page="Edit" asp-route-id="@Model.Author.ID">Editează</a><a class="button secondary" asp-page="Index">Înapoi</a></div></section>

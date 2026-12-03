@@ -1,0 +1,8 @@
+@page
+@model MediiProgramareLab2.Pages.Publishers.IndexModel
+@{ ViewData["Title"] = "Edituri"; }
+<div class="page-heading"><h1>Edituri</h1><a class="button" asp-page="Create">Adaugă editură</a></div>
+@if (Model.Publishers.Count == 0) { <p class="panel muted">Nu există edituri înregistrate.</p> }
+else { <div class="table-wrap"><table><thead><tr><th>Nume editură</th><th>Acțiuni</th></tr></thead><tbody>
+@foreach (var publisher in Model.Publishers) { <tr><td>@publisher.PublisherName</td><td class="inline-links"><a asp-page="Details" asp-route-id="@publisher.ID">Detalii</a><a asp-page="Edit" asp-route-id="@publisher.ID">Editează</a><a asp-page="Delete" asp-route-id="@publisher.ID">Șterge</a></td></tr> }
+</tbody></table></div> }
