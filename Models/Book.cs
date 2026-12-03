@@ -34,4 +34,6 @@ public class Book
     [DataType(DataType.Date)]
     [Display(Name = "Data publicării")]
     public DateTime PublishingDate { get; set; }
+
+    public ICollection<BookCategory> BookCategories { get; set; } = new List<BookCategory>();
 }

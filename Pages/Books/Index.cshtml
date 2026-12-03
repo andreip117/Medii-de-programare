@@ -15,13 +15,13 @@ else
 {
     <div class="table-wrap">
         <table>
-            <thead><tr><th>Titlu</th><th>Autor</th><th>Editură</th><th>Preț</th><th>Data publicării</th><th>Acțiuni</th></tr></thead>
+            <thead><tr><th>Titlu</th><th>Autor</th><th>Editură</th><th>Categorii</th><th>Preț</th><th>Data publicării</th><th>Acțiuni</th></tr></thead>
             <tbody>
             @foreach (var book in Model.Books)
             {
                 <tr>
                     <td>@book.Title</td><td>@book.Author.FirstName @book.Author.LastName</td>
-                    <td>@(book.Publisher?.PublisherName ?? "—")</td><td>@book.Price.ToString("0.00")</td>
+                    <td>@(book.Publisher?.PublisherName ?? "—")</td><td>@string.Join(", ", book.BookCategories.Select(link => link.Category.CategoryName))</td><td>@book.Price.ToString("0.00")</td>
                     <td>@book.PublishingDate.ToString("dd.MM.yyyy")</td>
                     <td class="inline-links">
                         <a asp-page="Details" asp-route-id="@book.ID">Detalii</a>

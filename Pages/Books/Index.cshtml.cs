@@ -15,6 +15,7 @@ public class IndexModel(ApplicationDbContext context) : PageModel
             .AsNoTracking()
             .Include(book => book.Author)
             .Include(book => book.Publisher)
+            .Include(book => book.BookCategories).ThenInclude(link => link.Category)
             .OrderBy(book => book.Title)
             .ToListAsync();
     }

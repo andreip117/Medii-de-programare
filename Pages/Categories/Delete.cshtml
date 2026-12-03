@@ -1,0 +1,6 @@
+@page "{id:int}"
+@model MediiProgramareLab2.Pages.Categories.DeleteModel
+@{ ViewData["Title"] = "Șterge categorie"; }
+<h1>Șterge categorie</h1><section class="panel form-panel"><p>Confirmi ștergerea categoriei <strong>@Model.Category.CategoryName</strong>?</p>
+@if (Model.BookCount > 0) { <p class="notice">Se vor elimina cele @Model.BookCount legături către cărți; cărțile în sine nu vor fi șterse.</p> }
+<form method="post"><input type="hidden" asp-for="Category.ID" /><div class="actions"><button class="button danger" type="submit">Șterge</button><a class="button secondary" asp-page="Index">Anulează</a></div></form></section>

@@ -1,0 +1,8 @@
+@page
+@model MediiProgramareLab2.Pages.Categories.IndexModel
+@{ ViewData["Title"] = "Categorii"; }
+<div class="page-heading"><h1>Categorii</h1><a class="button" asp-page="Create">Adaugă categorie</a></div>
+@if (Model.Categories.Count == 0) { <p class="panel muted">Nu există categorii. Creează una pentru a o putea selecta în formularele de cărți.</p> }
+else { <div class="table-wrap"><table><thead><tr><th>Nume categorie</th><th>Cărți asociate</th><th>Acțiuni</th></tr></thead><tbody>
+@foreach (var category in Model.Categories) { <tr><td>@category.CategoryName</td><td>@category.BookCategories.Count</td><td class="inline-links"><a asp-page="Details" asp-route-id="@category.ID">Detalii</a><a asp-page="Edit" asp-route-id="@category.ID">Editează</a><a asp-page="Delete" asp-route-id="@category.ID">Șterge</a></td></tr> }
+</tbody></table></div> }
