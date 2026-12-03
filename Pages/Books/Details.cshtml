@@ -7,7 +7,7 @@
 <section class="panel">
     <dl class="detail-list">
         <dt>Titlu</dt><dd>@Model.Book.Title</dd>
-        <dt>Autor</dt><dd>@Model.Book.Author.FirstName @Model.Book.Author.LastName</dd>
+        <dt>Autor</dt><dd>@Model.Book.Author.FullName</dd>
         <dt>Editură</dt><dd>@(Model.Book.Publisher?.PublisherName ?? "—")</dd>
         <dt>Categorii</dt><dd>@(Model.Book.BookCategories.Count == 0 ? "—" : string.Join(", ", Model.Book.BookCategories.Select(link => link.Category.CategoryName)))</dd>
         <dt>Preț</dt><dd>@Model.Book.Price.ToString("0.00")</dd>

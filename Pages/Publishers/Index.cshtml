@@ -2,7 +2,42 @@
 @model MediiProgramareLab2.Pages.Publishers.IndexModel
 @{ ViewData["Title"] = "Edituri"; }
 <div class="page-heading"><h1>Edituri</h1><a class="button" asp-page="Create">Adaugă editură</a></div>
-@if (Model.Publishers.Count == 0) { <p class="panel muted">Nu există edituri înregistrate.</p> }
-else { <div class="table-wrap"><table><thead><tr><th>Nume editură</th><th>Acțiuni</th></tr></thead><tbody>
-@foreach (var publisher in Model.Publishers) { <tr><td>@publisher.PublisherName</td><td class="inline-links"><a asp-page="Details" asp-route-id="@publisher.ID">Detalii</a><a asp-page="Edit" asp-route-id="@publisher.ID">Editează</a><a asp-page="Delete" asp-route-id="@publisher.ID">Șterge</a></td></tr> }
-</tbody></table></div> }
+@if (Model.PublisherIndexData.Publishers.Count == 0)
+{
+    <p class="panel muted">Nu există edituri înregistrate.</p>
+}
+else
+{
+    <div class="table-wrap"><table>
+        <thead><tr><th>Nume editură</th><th>Cărți</th><th>Acțiuni</th></tr></thead>
+        <tbody>
+        @foreach (var publisher in Model.PublisherIndexData.Publishers)
+        {
+            <tr class="@(Model.SelectedPublisher?.ID == publisher.ID ? "selected-row" : null)">
+                <td><a asp-page="Index" asp-route-id="@publisher.ID">@publisher.PublisherName</a></td>
+                <td>@publisher.Books.Count</td>
+                <td class="inline-links"><a asp-page="Index" asp-route-id="@publisher.ID">Selectează</a><a asp-page="Details" asp-route-id="@publisher.ID">Detalii</a><a asp-page="Edit" asp-route-id="@publisher.ID">Editează</a><a asp-page="Delete" asp-route-id="@publisher.ID">Șterge</a></td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+}
+@if (Model.SelectedPublisher is not null)
+{
+    <section class="panel related-panel">
+        <div class="page-heading"><h2>Cărți publicate de @Model.SelectedPublisher.PublisherName</h2><a asp-page="Index">Deselectează</a></div>
+        @if (Model.PublisherIndexData.Books.Count == 0)
+        {
+            <p class="muted">Această editură nu are cărți asociate.</p>
+        }
+        else
+        {
+            <div class="table-wrap"><table><thead><tr><th>Titlu</th><th>Autor</th></tr></thead><tbody>
+            @foreach (var book in Model.PublisherIndexData.Books)
+            {
+                <tr><td><a asp-page="/Books/Details" asp-route-id="@book.ID">@book.Title</a></td><td>@book.Author.FullName</td></tr>
+            }
+            </tbody></table></div>
+        }
+    </section>
+}

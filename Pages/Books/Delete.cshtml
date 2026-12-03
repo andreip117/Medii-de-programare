@@ -6,6 +6,6 @@
 <h1>Șterge carte</h1>
 <section class="panel form-panel">
     <p>Confirmi ștergerea acestei cărți?</p>
-    <dl class="detail-list"><dt>Titlu</dt><dd>@Model.Book.Title</dd><dt>Autor</dt><dd>@Model.Book.Author.FirstName @Model.Book.Author.LastName</dd><dt>Editură</dt><dd>@(Model.Book.Publisher?.PublisherName ?? "—")</dd></dl>
+    <dl class="detail-list"><dt>Titlu</dt><dd>@Model.Book.Title</dd><dt>Autor</dt><dd>@Model.Book.Author.FullName</dd><dt>Editură</dt><dd>@(Model.Book.Publisher?.PublisherName ?? "—")</dd></dl>
     <form method="post"><input type="hidden" asp-for="Book.ID" /><div class="actions"><button class="button danger" type="submit">Șterge</button><a class="button secondary" asp-page="Index">Anulează</a></div></form>
 </section>

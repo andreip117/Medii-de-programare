@@ -3,34 +3,35 @@
 @{
     ViewData["Title"] = "Cărți";
 }
-<div class="page-heading">
-    <h1>Cărți</h1>
-    <a class="button" asp-page="Create">Adaugă carte</a>
-</div>
+<div class="page-heading"><h1>Cărți</h1><a class="button" asp-page="Create">Adaugă carte</a></div>
+<form method="get" class="search-form">
+    <label for="searchString">Caută după titlu sau autor</label>
+    <input id="searchString" name="searchString" value="@Model.SearchString" placeholder="Titlu, prenume sau nume" />
+    <button type="submit">Caută</button>
+    @if (!string.IsNullOrWhiteSpace(Model.SearchString)) { <a class="button secondary" asp-page="Index">Șterge filtrul</a> }
+</form>
 @if (Model.Books.Count == 0)
 {
-    <p class="panel muted">Nu există cărți. Adaugă mai întâi autori și edituri, apoi creează o carte.</p>
+    <p class="panel muted">Nu există cărți care să corespundă căutării.</p>
 }
 else
 {
-    <div class="table-wrap">
-        <table>
-            <thead><tr><th>Titlu</th><th>Autor</th><th>Editură</th><th>Categorii</th><th>Preț</th><th>Data publicării</th><th>Acțiuni</th></tr></thead>
-            <tbody>
-            @foreach (var book in Model.Books)
-            {
-                <tr>
-                    <td>@book.Title</td><td>@book.Author.FirstName @book.Author.LastName</td>
-                    <td>@(book.Publisher?.PublisherName ?? "—")</td><td>@string.Join(", ", book.BookCategories.Select(link => link.Category.CategoryName))</td><td>@book.Price.ToString("0.00")</td>
-                    <td>@book.PublishingDate.ToString("dd.MM.yyyy")</td>
-                    <td class="inline-links">
-                        <a asp-page="Details" asp-route-id="@book.ID">Detalii</a>
-                        <a asp-page="Edit" asp-route-id="@book.ID">Editează</a>
-                        <a asp-page="Delete" asp-route-id="@book.ID">Șterge</a>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+    <div class="table-wrap"><table>
+        <thead><tr>
+            <th><a asp-page="Index" asp-route-sortOrder="@Model.TitleSort" asp-route-searchString="@Model.SearchString">Titlu ↕</a></th>
+            <th><a asp-page="Index" asp-route-sortOrder="@Model.AuthorSort" asp-route-searchString="@Model.SearchString">Autor ↕</a></th>
+            <th>Editură</th><th>Categorii</th><th>Preț</th><th>Data publicării</th><th>Acțiuni</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>@book.Title</td><td>@book.Author.FullName</td><td>@(book.Publisher?.PublisherName ?? "—")</td>
+                <td>@string.Join(", ", book.BookCategories.Select(link => link.Category.CategoryName))</td>
+                <td>@book.Price.ToString("0.00")</td><td>@book.PublishingDate.ToString("dd.MM.yyyy")</td>
+                <td class="inline-links"><a asp-page="Details" asp-route-id="@book.ID">Detalii</a><a asp-page="Edit" asp-route-id="@book.ID">Editează</a><a asp-page="Delete" asp-route-id="@book.ID">Șterge</a></td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
 }

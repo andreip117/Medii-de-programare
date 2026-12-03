@@ -3,6 +3,6 @@
 @{ ViewData["Title"] = "Autori"; }
 <div class="page-heading"><h1>Autori</h1><a class="button" asp-page="Create">Adaugă autor</a></div>
 @if (Model.Authors.Count == 0) { <p class="panel muted">Nu există autori înregistrati.</p> }
-else { <div class="table-wrap"><table><thead><tr><th>Prenume</th><th>Nume</th><th>Acțiuni</th></tr></thead><tbody>
-@foreach (var author in Model.Authors) { <tr><td>@author.FirstName</td><td>@author.LastName</td><td class="inline-links"><a asp-page="Details" asp-route-id="@author.ID">Detalii</a><a asp-page="Edit" asp-route-id="@author.ID">Editează</a><a asp-page="Delete" asp-route-id="@author.ID">Șterge</a></td></tr> }
+else { <div class="table-wrap"><table><thead><tr><th>Prenume</th><th>Nume</th><th>Nume complet calculat</th><th>Acțiuni</th></tr></thead><tbody>
+@foreach (var author in Model.Authors) { <tr><td>@author.FirstName</td><td>@author.LastName</td><td>@author.FullName</td><td class="inline-links"><a asp-page="Details" asp-route-id="@author.ID">Detalii</a><a asp-page="Edit" asp-route-id="@author.ID">Editează</a><a asp-page="Delete" asp-route-id="@author.ID">Șterge</a></td></tr> }
 </tbody></table></div> }

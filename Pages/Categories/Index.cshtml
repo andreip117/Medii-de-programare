@@ -2,7 +2,39 @@
 @model MediiProgramareLab2.Pages.Categories.IndexModel
 @{ ViewData["Title"] = "Categorii"; }
 <div class="page-heading"><h1>Categorii</h1><a class="button" asp-page="Create">Adaugă categorie</a></div>
-@if (Model.Categories.Count == 0) { <p class="panel muted">Nu există categorii. Creează una pentru a o putea selecta în formularele de cărți.</p> }
-else { <div class="table-wrap"><table><thead><tr><th>Nume categorie</th><th>Cărți asociate</th><th>Acțiuni</th></tr></thead><tbody>
-@foreach (var category in Model.Categories) { <tr><td>@category.CategoryName</td><td>@category.BookCategories.Count</td><td class="inline-links"><a asp-page="Details" asp-route-id="@category.ID">Detalii</a><a asp-page="Edit" asp-route-id="@category.ID">Editează</a><a asp-page="Delete" asp-route-id="@category.ID">Șterge</a></td></tr> }
-</tbody></table></div> }
+@if (Model.Categories.Count == 0)
+{
+    <p class="panel muted">Nu există categorii. Creează una pentru a o putea selecta în formularele de cărți.</p>
+}
+else
+{
+    <div class="table-wrap"><table><thead><tr><th>Categorie</th><th>Cărți asociate</th><th></th></tr></thead><tbody>
+    @foreach (var category in Model.Categories)
+    {
+        <tr class="@(Model.SelectedCategory?.ID == category.ID ? "selected-row" : null)">
+            <td><a asp-page="Index" asp-route-id="@category.ID">@category.CategoryName</a></td>
+            <td>@category.BookCategories.Count</td>
+            <td class="inline-links"><a asp-page="Index" asp-route-id="@category.ID">Vezi cărțile</a><a asp-page="Edit" asp-route-id="@category.ID">Editează</a><a asp-page="Delete" asp-route-id="@category.ID">Șterge</a></td>
+        </tr>
+    }
+    </tbody></table></div>
+}
+@if (Model.SelectedCategory is not null)
+{
+    <section class="panel related-panel">
+        <div class="page-heading"><h2>Cărți din categoria „@Model.SelectedCategory.CategoryName”</h2><a asp-page="Index">Deselectează</a></div>
+        @if (Model.Books.Count == 0)
+        {
+            <p class="muted">Nu există cărți în această categorie.</p>
+        }
+        else
+        {
+            <div class="table-wrap"><table><thead><tr><th>Titlu</th><th>Autor</th></tr></thead><tbody>
+            @foreach (var book in Model.Books)
+            {
+                <tr><td><a asp-page="/Books/Details" asp-route-id="@book.ID">@book.Title</a></td><td>@book.Author.FullName</td></tr>
+            }
+            </tbody></table></div>
+        }
+    </section>
+}
