@@ -1,9 +1,0 @@
-@page "{id:int}"
-@model MediiProgramareLab2.Pages.Members.EditModel
-<h1>Editare membru</h1><form method="post"><div asp-validation-summary="All"></div>
-<label asp-for="Member.FirstName"></label><input asp-for="Member.FirstName" /><br />
-<label asp-for="Member.LastName"></label><input asp-for="Member.LastName" /><br />
-<label asp-for="Member.Adress"></label><input asp-for="Member.Adress" /><br />
-<label asp-for="Member.Email"></label><input asp-for="Member.Email" readonly /><br />
-<label asp-for="Member.Phone"></label><input asp-for="Member.Phone" /><br />
-<button type="submit">Salvează</button></form><a asp-page="Index">Înapoi</a>

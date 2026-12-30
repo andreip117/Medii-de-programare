@@ -1,8 +1,0 @@
-@page
-@model MediiProgramareLab2.Pages.Borrowings.CreateModel
-<h1>Împrumut nou</h1>
-<form method="post"><div asp-validation-summary="All"></div>
-<label asp-for="Borrowing.MemberID"></label><select asp-for="Borrowing.MemberID" asp-items="Model.Members"><option value="">Selectați membrul</option></select><br />
-<label asp-for="Borrowing.BookID"></label><select asp-for="Borrowing.BookID" asp-items="Model.Books"><option value="">Selectați cartea</option></select><br />
-<label asp-for="Borrowing.ReturnDate"></label><input asp-for="Borrowing.ReturnDate" /><br />
-<button type="submit">Salvează</button></form><a asp-page="Index">Înapoi</a>

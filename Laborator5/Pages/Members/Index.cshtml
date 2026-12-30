@@ -1,6 +1,0 @@
-@page
-@model MediiProgramareLab2.Pages.Members.IndexModel
-<h1>Membri</h1>
-<table><thead><tr><th>Nume</th><th>Email</th><th>Telefon</th><th></th></tr></thead><tbody>
-@foreach (var m in Model.Members) { <tr><td>@m.FullName</td><td>@m.Email</td><td>@m.Phone</td><td><a asp-page="Edit" asp-route-id="@m.ID">Editare</a> | <a asp-page="Details" asp-route-id="@m.ID">Detalii</a></td></tr> }
-</tbody></table>

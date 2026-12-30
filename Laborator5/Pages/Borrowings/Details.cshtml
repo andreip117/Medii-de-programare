@@ -1,5 +1,0 @@
-@page "{id:int}"
-@model MediiProgramareLab2.Pages.Borrowings.DetailsModel
-<h1>Detalii împrumut</h1>
-<p>Membru: @Model.Borrowing.Member?.FullName</p><p>Carte: @Model.Borrowing.Book?.Title</p><p>Autor: @Model.Borrowing.Book?.Author?.FullName</p><p>Data returnării: @Model.Borrowing.ReturnDate.ToString("dd.MM.yyyy")</p>
-<a asp-page="Index">Înapoi</a>
