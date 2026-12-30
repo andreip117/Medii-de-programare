@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using MediiProgramareLab2.Data;
 using MediiProgramareLab2.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MediiProgramareLab2.Pages.Books;
 
+[Authorize(Roles = "Admin")]
 public class CreateModel(ApplicationDbContext context) : BookCategoriesPageModel(context)
 {
     [BindProperty] public Book Book { get; set; } = new() { PublishingDate = DateTime.Today };

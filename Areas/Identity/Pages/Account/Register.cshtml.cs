@@ -20,6 +20,7 @@ public class RegisterModel(UserManager<IdentityUser> users, SignInManager<Identi
         var user = new IdentityUser { UserName = Input.Email, Email = Input.Email };
         var result = await users.CreateAsync(user, Input.Password);
         if (!result.Succeeded) { foreach (var error in result.Errors) ModelState.AddModelError("", error.Description); return Page(); }
+        await users.AddToRoleAsync(user, "User");
         db.Members.Add(new Member { Email = Input.Email });
         await db.SaveChangesAsync();
         await signIn.SignInAsync(user, false);
