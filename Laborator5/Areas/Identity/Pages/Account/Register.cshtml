@@ -1,0 +1,10 @@
+@page
+@model MediiProgramareLab2.Areas.Identity.Pages.Account.RegisterModel
+<h1>Înregistrare</h1>
+<form method="post">
+<div asp-validation-summary="All"></div>
+<label asp-for="Input.Email"></label><input asp-for="Input.Email" />
+<label asp-for="Input.Password"></label><input asp-for="Input.Password" />
+<label asp-for="Input.ConfirmPassword"></label><input asp-for="Input.ConfirmPassword" />
+<button type="submit">Înregistrare</button>
+</form>
