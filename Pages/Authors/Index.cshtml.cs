@@ -8,3 +8,4 @@ public class IndexModel(ApplicationDbContext context) : PageModel
     public IList<Author> Authors { get; private set; } = new List<Author>();
     public async Task OnGetAsync() => Authors = await context.Authors.AsNoTracking().OrderBy(a => a.LastName).ThenBy(a => a.FirstName).ToListAsync();
 }
+

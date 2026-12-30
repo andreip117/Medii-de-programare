@@ -24,3 +24,4 @@ public class Author
 
     public ICollection<Book> Books { get; set; } = new List<Book>();
 }
+

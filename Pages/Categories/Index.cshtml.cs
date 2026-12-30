@@ -29,3 +29,4 @@ public class IndexModel(ApplicationDbContext context) : PageModel
             .ToListAsync();
     }
 }
+

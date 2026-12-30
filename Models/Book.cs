@@ -35,5 +35,8 @@ public class Book
     [Display(Name = "Data publicării")]
     public DateTime PublishingDate { get; set; }
 
+    public ICollection<Borrowing> Borrowings { get; set; } = new List<Borrowing>();
+
     public ICollection<BookCategory> BookCategories { get; set; } = new List<BookCategory>();
 }
+

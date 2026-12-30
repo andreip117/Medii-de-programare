@@ -54,3 +54,4 @@ public abstract class BookCategoriesPageModel(ApplicationDbContext context) : Pa
         }
     }
 }
+

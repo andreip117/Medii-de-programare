@@ -7,3 +7,4 @@ public class PublisherIndexData
     public IList<Publisher> Publishers { get; set; } = new List<Publisher>();
     public IList<Book> Books { get; set; } = new List<Book>();
 }
+

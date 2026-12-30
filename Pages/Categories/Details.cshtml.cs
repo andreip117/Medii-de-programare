@@ -15,3 +15,4 @@ public class DetailsModel(ApplicationDbContext context) : PageModel
         if (category is null) return NotFound(); Category = category; return Page();
     }
 }
+

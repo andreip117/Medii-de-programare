@@ -20,3 +20,4 @@ public class DeleteModel(ApplicationDbContext context) : PageModel
         context.Categories.Remove(category); await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

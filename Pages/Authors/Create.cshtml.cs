@@ -13,3 +13,4 @@ public class CreateModel(ApplicationDbContext context) : PageModel
         context.Authors.Add(Author); await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

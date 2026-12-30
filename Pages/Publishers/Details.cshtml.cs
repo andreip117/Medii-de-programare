@@ -13,3 +13,4 @@ public class DetailsModel(ApplicationDbContext context) : PageModel
         if (publisher is null) return NotFound(); Publisher = publisher; return Page();
     }
 }
+

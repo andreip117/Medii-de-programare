@@ -9,3 +9,4 @@
     <dl class="detail-list"><dt>Titlu</dt><dd>@Model.Book.Title</dd><dt>Autor</dt><dd>@Model.Book.Author.FullName</dd><dt>Editură</dt><dd>@(Model.Book.Publisher?.PublisherName ?? "—")</dd></dl>
     <form method="post"><input type="hidden" asp-for="Book.ID" /><div class="actions"><button class="button danger" type="submit">Șterge</button><a class="button secondary" asp-page="Index">Anulează</a></div></form>
 </section>
+

@@ -13,3 +13,4 @@ public class DetailsModel(ApplicationDbContext context) : PageModel
         if (author is null) return NotFound(); Author = author; return Page();
     }
 }
+

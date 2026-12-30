@@ -6,3 +6,4 @@ public class AssignedCategoryData
     public string CategoryName { get; set; } = string.Empty;
     public bool Assigned { get; set; }
 }
+

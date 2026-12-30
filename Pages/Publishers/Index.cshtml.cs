@@ -25,3 +25,4 @@ public class IndexModel(ApplicationDbContext context) : PageModel
             PublisherIndexData.Books = SelectedPublisher.Books.OrderBy(book => book.Title).ToList();
     }
 }
+

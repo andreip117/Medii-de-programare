@@ -19,3 +19,4 @@ public class DeleteModel(ApplicationDbContext context) : PageModel
         context.Publishers.Remove(publisher); await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

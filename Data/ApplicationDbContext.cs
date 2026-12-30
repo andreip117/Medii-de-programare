@@ -5,6 +5,8 @@ namespace MediiProgramareLab2.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
+    public DbSet<Member> Members => Set<Member>();
+    public DbSet<Borrowing> Borrowings => Set<Borrowing>();
     public DbSet<Book> Books => Set<Book>();
     public DbSet<Author> Authors => Set<Author>();
     public DbSet<Publisher> Publishers => Set<Publisher>();
@@ -70,3 +72,4 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .IsUnique();
     }
 }
+

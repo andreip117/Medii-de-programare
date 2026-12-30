@@ -8,3 +8,4 @@ public class BookCategory
     [Required] public int CategoryID { get; set; }
     public Category Category { get; set; } = null!;
 }
+

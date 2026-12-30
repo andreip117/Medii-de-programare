@@ -56,3 +56,4 @@ public class CreateModel(ApplicationDbContext context) : BookCategoriesPageModel
             .ToListAsync();
     }
 }
+

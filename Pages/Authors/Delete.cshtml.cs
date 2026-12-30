@@ -21,3 +21,4 @@ public class DeleteModel(ApplicationDbContext context) : PageModel
         context.Authors.Remove(author); await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

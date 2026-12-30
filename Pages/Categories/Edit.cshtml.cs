@@ -19,3 +19,4 @@ public class EditModel(ApplicationDbContext context) : PageModel
         existing.CategoryName = Category.CategoryName; await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

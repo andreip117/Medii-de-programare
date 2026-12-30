@@ -14,7 +14,10 @@
             <a asp-page="/Authors/Index">Autori</a>
             <a asp-page="/Publishers/Index">Edituri</a>
             <a asp-page="/Categories/Index">Categorii</a>
+            <a asp-page="/Members/Index">Membri</a>
+            <a asp-page="/Borrowings/Index">Împrumuturi</a>
         </nav>
+        <partial name="_LoginPartial" />
     </header>
     <main class="container">
         @RenderBody()
@@ -23,3 +26,4 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+

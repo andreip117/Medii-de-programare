@@ -22,3 +22,4 @@ public class DetailsModel(ApplicationDbContext context) : PageModel
         return Page();
     }
 }
+

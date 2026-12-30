@@ -20,3 +20,4 @@ public class EditModel(ApplicationDbContext context) : PageModel
         await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

@@ -13,3 +13,4 @@ public class CreateModel(ApplicationDbContext context) : PageModel
         context.Categories.Add(Category); await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

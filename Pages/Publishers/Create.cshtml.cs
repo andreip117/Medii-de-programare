@@ -12,3 +12,4 @@ public class CreateModel(ApplicationDbContext context) : PageModel
         if (!ModelState.IsValid) return Page(); context.Publishers.Add(Publisher); await context.SaveChangesAsync(); return RedirectToPage("Index");
     }
 }
+

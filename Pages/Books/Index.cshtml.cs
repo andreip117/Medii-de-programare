@@ -43,3 +43,4 @@ public class IndexModel(ApplicationDbContext context) : PageModel
         Books = await books.ToListAsync();
     }
 }
+

@@ -32,3 +32,4 @@ public class DeleteModel(ApplicationDbContext context) : PageModel
         return RedirectToPage("Index");
     }
 }
+

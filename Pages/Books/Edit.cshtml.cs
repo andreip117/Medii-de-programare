@@ -71,3 +71,4 @@ public class EditModel(ApplicationDbContext context) : BookCategoriesPageModel(c
             .ToListAsync();
     }
 }
+
